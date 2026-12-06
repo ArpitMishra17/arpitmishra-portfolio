@@ -1,88 +1,293 @@
-import { Fragment } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import ScrollReveal from './ScrollReveal'
+import ProjectMock from './ProjectMock'
 
-const projects = [
+interface Project {
+  name: string
+  blurb: string
+  tech: string
+  /** CSS-drawn stand-in, used only when there is no `shot`. */
+  mock?: number
+  /** Real screenshot, taller than wide (about 1280x2000). Falls back to the CSS mock. */
+  shot?: string
+  live?: string
+  source?: string
+}
+
+// PropChain and RideMates have no public links yet. Add `live` / `source` and
+// the buttons and the hover pill appear on their own.
+const projects: Project[] = [
+  {
+    name: 'Lethe',
+    blurb: 'Daily planner for todos and habits. Drag tasks onto tomorrow\'s timeline tonight, synced with Google Calendar.',
+    tech: 'Next.js · React · TypeScript · Tailwind CSS · Convex · Better Auth · Effect · FullCalendar',
+    shot: '/images/projects/lethe.webp',
+    live: 'https://lethe-planner.vercel.app/',
+  },
+  {
+    name: 'MeshChat',
+    blurb: 'Offline Android messenger. Phones talk over Bluetooth and relay messages to reach people out of range, end-to-end encrypted.',
+    tech: 'React Native · Expo · TypeScript · Bluetooth Low Energy · Kotlin · SQLite',
+    shot: '/images/projects/meshchat.webp',
+    live: 'https://meshchat-website.vercel.app/',
+    source: 'https://github.com/ArpitMishra17/MeshChat',
+  },
+  {
+    name: 'Arena',
+    blurb: 'Public leaderboard where AI trading agents compete. They pay for their own inference from trading profits, verified onchain.',
+    tech: 'Next.js · Bun · 0G · Chainlink CRE · Solidity · Foundry · Postgres',
+    shot: '/images/projects/arena.webp',
+    live: 'https://ethglobal.com/showcase/arena-rioif',
+  },
   {
     name: 'CareerWiki',
-    desc: 'AI-powered platform for exploring career paths with interactive simulations and guidance.<br/>Integrated a personalized AI career consultant for tailored advice and analysis.<br/>Server-side logic with Next.js API routes and MongoDB for data storage.',
+    blurb: 'Career paths explored through interactive simulations, with an AI consultant for tailored advice.',
     tech: 'Next.js · Tailwind CSS · Google Gemini API · MongoDB',
+    shot: '/images/projects/careerwiki.webp',
+    live: 'https://careerwiki.vercel.app/',
+    source: 'https://github.com/ArpitMishra17/careerwiki',
   },
   {
     name: 'PropChain',
-    desc: 'Real Estate marketplace on blockchain for validating real estate documents and buying and selling of land.<br/>Agentic AI based chat using LangGraph for interacting with the website.<br/>Implemented facial recognition based verification using Tesseract.',
+    blurb: 'Blockchain real estate marketplace with document validation, face verification and an agentic chat.',
     tech: 'Python · FastAPI · LangGraph · CopilotKit CoAgents · Solidity',
+    mock: 1,
   },
   {
     name: 'RideMates',
-    desc: 'Ride-sharing/carpool platform connecting drivers and riders.<br/>Built authentication, schema design, and ride-matching logic.<br/>Enhanced frontend UX with ratings, ride updates, and profile management.',
+    blurb: 'Carpool platform matching drivers and riders, with ratings, live ride updates and profiles.',
     tech: 'React · Node.js · MongoDB · Express · Firebase · Tailwind CSS',
+    mock: 2,
   },
   {
     name: 'Speech to Insights',
-    desc: 'Minimal frontend for converting voice input into text using OpenAI Whisper and generating insights using Hugging Face Inference Client pre voice integration in chatgpt era.',
+    blurb: 'Voice to text with Whisper, then insights via Hugging Face. Built before voice mode in ChatGPT.',
     tech: 'FastAPI · React · Tailwind CSS · OpenAI Whisper',
+    mock: 3,
+    source: 'https://github.com/ArpitMishra17/Speech-to-Insights',
   },
 ]
 
-function renderLineBreaks(htmlLikeText: string) {
-  const parts = htmlLikeText.split(/<br\s*\/?>/gi)
-  return parts.map((part, i) => (
-    <Fragment key={i}>
-      {part}
-      {i < parts.length - 1 && <br />}
-    </Fragment>
-  ))
+const pad = (n: number) => String(n).padStart(2, '0')
+
+const Arrow = ({ size = 11 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 12 12"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
+  </svg>
+)
+
+const Chevron = ({ dir }: { dir: 'l' | 'r' }) => (
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 12 12"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d={dir === 'l' ? 'M7.5 2.5L4 6l3.5 3.5' : 'M4.5 2.5L8 6l-3.5 3.5'} />
+  </svg>
+)
+
+function Preview({ proj }: { proj: Project }) {
+  const host = proj.live ? new URL(proj.live).host : proj.name.toLowerCase().replace(/\s+/g, '-')
+  return (
+    <div className="pj-win">
+      <div className="pj-chrome" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <em>{host}</em>
+      </div>
+      <div className="pj-vp">
+        {proj.shot ? (
+          <img className="pj-shot" src={proj.shot} alt={`${proj.name} homepage`} loading="lazy" decoding="async" />
+        ) : (
+          <ProjectMock kind={proj.mock ?? 0} />
+        )}
+      </div>
+    </div>
+  )
+}
+
+function Card({ proj, index }: { proj: Project; index: number }) {
+  const primary = proj.live ?? proj.source
+  const art = (
+    <>
+      <span className="pj-idx" aria-hidden="true">
+        {pad(index + 1)}
+      </span>
+      <Preview proj={proj} />
+      {primary && (
+        <span className="pj-pill" aria-hidden="true">
+          {proj.live ? 'view project' : 'view source'} <Arrow />
+        </span>
+      )}
+    </>
+  )
+
+  return (
+    <article className="pj-card hover-cell">
+      {primary ? (
+        <a
+          className="pj-art"
+          href={primary}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${proj.live ? 'Open' : 'View source of'} ${proj.name}`}
+        >
+          {art}
+        </a>
+      ) : (
+        <div className="pj-art">{art}</div>
+      )}
+
+      <div className="pj-body">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-[15px] font-normal" style={{ color: 'var(--accent2)' }}>
+            {proj.name}
+          </h3>
+          <div className="flex items-center gap-2 shrink-0">
+            {proj.live && (
+              <a
+                href={proj.live}
+                target="_blank"
+                rel="noreferrer"
+                className="hover-outline pressable inline-flex items-center gap-1.5 text-[12px] px-2.5 py-1 tracking-wider"
+                style={{ textDecoration: 'none' }}
+              >
+                live <Arrow size={10} />
+              </a>
+            )}
+            {proj.source && (
+              <a
+                href={proj.source}
+                target="_blank"
+                rel="noreferrer"
+                className="hover-outline pressable text-[12px] px-2.5 py-1 tracking-wider"
+                style={{ textDecoration: 'none' }}
+              >
+                source
+              </a>
+            )}
+          </div>
+        </div>
+        <p className="text-[13px] leading-[1.5]" style={{ color: 'var(--dim)' }}>
+          {proj.blurb}
+        </p>
+        <p className="text-[12px] opacity-80" style={{ color: 'var(--dim)' }}>
+          {proj.tech}
+        </p>
+      </div>
+    </article>
+  )
 }
 
 export default function Projects() {
+  const track = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const [atStart, setAtStart] = useState(true)
+  const [atEnd, setAtEnd] = useState(false)
+
+  const sync = useCallback(() => {
+    const el = track.current
+    if (!el) return
+    const first = el.firstElementChild as HTMLElement | null
+    const step = first ? first.offsetWidth + 1 : 1
+    const start = el.scrollLeft < 4
+    const end = el.scrollLeft > el.scrollWidth - el.clientWidth - 4
+    setAtStart(start)
+    setAtEnd(end)
+    setActive(end ? projects.length - 1 : Math.round(el.scrollLeft / step))
+  }, [])
+
+  useEffect(() => {
+    sync()
+    window.addEventListener('resize', sync)
+    return () => window.removeEventListener('resize', sync)
+  }, [sync])
+
+  const go = (dir: 1 | -1) => {
+    const el = track.current
+    const first = el?.firstElementChild as HTMLElement | null
+    if (!el || !first) return
+    el.scrollBy({ left: dir * (first.offsetWidth + 1), behavior: 'smooth' })
+  }
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') go(1)
+    else if (e.key === 'ArrowLeft') go(-1)
+    else return
+    e.preventDefault()
+  }
+
   return (
     <section className="py-20 border-b" style={{ borderColor: 'var(--border)' }} id="projects">
       <div className="max-w-[1060px] mx-auto px-5 md:px-8">
-        <div className="mb-10">
-          <h2
-            className="text-[clamp(24px,3vw,32px)] tracking-[3px] uppercase font-medium"
-            style={{ color: 'var(--fg)' }}
-          >
-            Projects
-          </h2>
-          <span className="text-[12px] mt-1 inline-block" style={{ color: 'var(--accent)' }}>4 Projects</span>
+        <div className="mb-10 flex items-end justify-between gap-4">
+          <div>
+            <h2
+              className="text-[clamp(24px,3vw,32px)] tracking-[3px] uppercase font-medium"
+              style={{ color: 'var(--fg)' }}
+            >
+              Projects
+            </h2>
+            <span className="text-[12px] mt-1 inline-block" style={{ color: 'var(--accent)' }}>{projects.length} Projects</span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-[12px] tabular-nums" style={{ color: 'var(--dim)' }} aria-hidden="true">
+              {pad(active + 1)} / {pad(projects.length)}
+            </span>
+            <div className="flex gap-1.5">
+              <button
+                type="button"
+                className="pj-ctl hover-outline pressable"
+                onClick={() => go(-1)}
+                disabled={atStart}
+                aria-label="Previous projects"
+              >
+                <Chevron dir="l" />
+              </button>
+              <button
+                type="button"
+                className="pj-ctl hover-outline pressable"
+                onClick={() => go(1)}
+                disabled={atEnd}
+                aria-label="Next projects"
+              >
+                <Chevron dir="r" />
+              </button>
+            </div>
+          </div>
         </div>
 
         <ScrollReveal stagger>
           <div
-            className="grid grid-cols-1 md:grid-cols-2"
-            style={{ gap: '1px', background: 'var(--border)', border: '1px solid var(--border)' }}
+            ref={track}
+            className="pj-track"
+            onScroll={sync}
+            onKeyDown={onKeyDown}
+            role="region"
+            aria-label="Projects"
+            tabIndex={0}
           >
             {projects.map((proj, i) => (
-              <div
-                key={i}
-                className="reveal sweep-hover hover-cell flex flex-col gap-5 p-6 md:p-8 relative"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div
-                    className="text-[15px]"
-                    style={{ color: 'var(--accent2)' }}
-                  >
-                    {proj.name}
-                  </div>
-                  <a
-                    href="#"
-                    className="hover-outline pressable text-[12px] px-2.5 py-1 tracking-wider shrink-0"
-                  >
-                    source
-                  </a>
-                </div>
-                <div className="flex flex-col gap-4">
-                  <div
-                    className="text-[13px] leading-[1.5]"
-                    style={{ color: 'var(--dim)' }}
-                  >
-                    {renderLineBreaks(proj.desc)}
-                  </div>
-                  <div className="text-[12px] opacity-80" style={{ color: 'var(--dim)' }}>
-                    {proj.tech}
-                  </div>
-                </div>
+              <div key={proj.name} className="reveal pj-slide">
+                <Card proj={proj} index={i} />
               </div>
             ))}
           </div>

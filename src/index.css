@@ -588,6 +588,198 @@
   }
 }
 
+/* ─── Projects gallery ─── */
+@layer components {
+  .pj-track {
+    display: flex;
+    gap: 1px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    background: var(--border);
+    border: 1px solid var(--border);
+    outline-offset: 4px;
+  }
+  .pj-track::-webkit-scrollbar { display: none; }
+
+  .pj-slide {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    display: flex;
+  }
+  @media (min-width: 768px) {
+    .pj-slide { flex-basis: 54%; }
+  }
+
+  .pj-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pj-ctl {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+  }
+  .pj-ctl:disabled { opacity: 0.3; pointer-events: none; }
+
+  /* Dot-grid stage with a teal glow, like the page behind it */
+  .pj-art {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    color: inherit;
+    text-decoration: none;
+    background:
+      radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
+      radial-gradient(circle, var(--grid-dot) 1px, transparent 1px) 0 0 / 16px 16px,
+      var(--bg);
+  }
+  .pj-idx {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    z-index: 2;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    opacity: 0.8;
+  }
+
+  .pj-win {
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    top: 14%;
+    bottom: -14%;
+    border: 1px solid #23272e;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    background: #0b0c0f;
+    box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.6);
+    transition: transform 420ms var(--ease-out);
+  }
+  .pj-chrome {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 9px;
+    background: #101216;
+    border-bottom: 1px solid #1d2026;
+  }
+  .pj-chrome span { width: 6px; height: 6px; border-radius: 50%; background: #2b2f37; }
+  .pj-chrome em {
+    font-style: normal;
+    font-size: 9.5px;
+    color: #6b6f78;
+    margin: 0 auto;
+    transform: translateX(-14px);
+  }
+  .pj-vp {
+    container-type: inline-size;
+    position: relative;
+    overflow: hidden;
+    height: calc(100% - 24px);
+    background: #0b0c0f;
+  }
+  .pj-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    will-change: transform;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .pj-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: var(--fg);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--accent);
+    padding: 6px 12px;
+    opacity: 0;
+    transform: translate(-50%, 6px);
+    transition: opacity 160ms var(--ease-out), transform 220ms var(--ease-out);
+    pointer-events: none;
+  }
+  .pj-art:active .pj-pill { transform: translate(-50%, 0) scale(0.97); }
+
+  .pj-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 20px 22px;
+  }
+  @media (min-width: 768px) {
+    .pj-body { padding: 22px 24px 26px; }
+  }
+
+  /* CSS-drawn page previews (ProjectMock.tsx), sized in container units */
+  .pm-pg {
+    --pm-a: var(--accent);
+    height: 170cqw;
+    padding: 3.5cqw 4cqw;
+    display: flex;
+    flex-direction: column;
+    gap: 3.2cqw;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--pm-a) 13%, #0b0c0f), #0b0c0f 70cqw);
+    will-change: transform;
+    transition: transform 500ms var(--ease-out);
+  }
+  .pm-nav { display: flex; align-items: center; gap: 2.4cqw; height: 4cqw; flex: none; }
+  .pm-nav i { width: 3.6cqw; height: 3.6cqw; border-radius: 1cqw; background: var(--pm-a); }
+  .pm-nav b { width: 7cqw; height: 1.1cqw; border-radius: 1cqw; background: #2b2f37; }
+  .pm-nav s { margin-left: auto; width: 11cqw; height: 3.6cqw; border-radius: 1cqw; background: #1b1e24; border: 0.3cqw solid #2b2f37; }
+  .pm-hero { display: flex; flex-direction: column; gap: 1.8cqw; padding: 4cqw 0 1.5cqw; flex: none; }
+  .pm-h1 { height: 4.6cqw; width: 70%; border-radius: 1cqw; background: #e6e8ec; }
+  .pm-h1.s { width: 48%; }
+  .pm-p { height: 1.4cqw; border-radius: 1cqw; background: #2e323a; }
+  .pm-p.w70 { width: 70%; } .pm-p.w50 { width: 50%; } .pm-p.w30 { width: 30%; }
+  .pm-srch { height: 7cqw; width: 62%; border-radius: 2cqw; background: #14161b; border: 0.3cqw solid #2b2f37; margin-top: 1.5cqw; }
+  .pm-btn { height: 4.6cqw; width: 19cqw; border-radius: 1.2cqw; background: var(--pm-a); margin-top: 1.5cqw; }
+  .pm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2cqw; flex: none; }
+  .pm-card { height: 21cqw; border-radius: 1.6cqw; background: #14161b; border: 0.3cqw solid #23272e; padding: 2.2cqw; display: flex; flex-direction: column; gap: 1.4cqw; }
+  .pm-card i { width: 5cqw; height: 5cqw; border-radius: 1.2cqw; background: color-mix(in srgb, var(--pm-a) 55%, #0b0c0f); }
+  .pm-card.lst i { width: 100%; height: 9cqw; }
+  .pm-card b { height: 1.3cqw; border-radius: 1cqw; background: #2e323a; width: 80%; }
+  .pm-card b.sm { width: 50%; }
+  .pm-row { height: 8cqw; border-radius: 1.4cqw; background: #14161b; border: 0.3cqw solid #23272e; display: flex; align-items: center; gap: 2cqw; padding: 0 2.2cqw; flex: none; }
+  .pm-row i { width: 4cqw; height: 4cqw; border-radius: 50%; background: color-mix(in srgb, var(--pm-a) 65%, #0b0c0f); }
+  .pm-row b { height: 1.3cqw; border-radius: 1cqw; background: #2e323a; width: 40%; }
+  .pm-row u { margin-left: auto; width: 9cqw; height: 1.3cqw; background: var(--pm-a); border-radius: 1cqw; }
+  .pm-map {
+    position: relative; flex: none; height: 34cqw; border-radius: 1.6cqw; border: 0.3cqw solid #23272e;
+    background:
+      linear-gradient(#1b1e24 0.3cqw, transparent 0.3cqw) 0 0 / 6cqw 6cqw,
+      linear-gradient(90deg, #1b1e24 0.3cqw, transparent 0.3cqw) 0 0 / 6cqw 6cqw,
+      #101216;
+  }
+  .pm-route { position: absolute; left: 21%; top: 35%; width: 50%; height: 0.8cqw; background: var(--pm-a); transform: rotate(-28deg); transform-origin: left; border-radius: 1cqw; opacity: 0.7; }
+  .pm-pin { position: absolute; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: var(--pm-a); box-shadow: 0 0 0 1.4cqw color-mix(in srgb, var(--pm-a) 20%, transparent); }
+  .pm-chat { display: flex; flex-direction: column; gap: 1.6cqw; flex: none; }
+  .pm-bub { height: 6cqw; width: 52%; border-radius: 2cqw; background: #14161b; border: 0.3cqw solid #23272e; }
+  .pm-bub.me { align-self: flex-end; background: color-mix(in srgb, var(--pm-a) 24%, #0b0c0f); width: 40%; }
+  .pm-mic { flex: none; width: 20cqw; height: 20cqw; border-radius: 50%; margin: 5cqw auto 0; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pm-a) 70%, #fff), color-mix(in srgb, var(--pm-a) 60%, #0b0c0f)); box-shadow: 0 0 0 3cqw color-mix(in srgb, var(--pm-a) 14%, transparent), 0 0 0 7cqw color-mix(in srgb, var(--pm-a) 7%, transparent); }
+  .pm-wave { flex: none; display: flex; gap: 1cqw; align-items: center; justify-content: center; height: 14cqw; margin-top: 4cqw; }
+  .pm-wave i { width: 1cqw; border-radius: 1cqw; background: var(--pm-a); }
+}
+
 /* ─── Hover gating ───
    All state changes live here so touch devices never latch a hover. */
 @media (hover: hover) and (pointer: fine) {
@@ -609,6 +801,18 @@
   .sweep-hover:hover::after {
     transform: translateX(100%);
   }
+
+  /* Projects: lift the window, scroll the page inside it, reveal the pill */
+  .pj-art:hover .pj-win { transform: translateY(-12px); }
+  .pj-art:hover .pm-pg {
+    transform: translateY(-42%);
+    transition: transform 3.2s cubic-bezier(0.45, 0.05, 0.25, 1) 140ms;
+  }
+  .pj-art:hover .pj-shot {
+    transform: translateY(-44%);
+    transition: transform 3.2s cubic-bezier(0.45, 0.05, 0.25, 1) 140ms;
+  }
+  .pj-art:hover .pj-pill { opacity: 1; transform: translate(-50%, 0); }
 
   .ssh-cmd:hover {
     color: var(--accent);
@@ -702,6 +906,17 @@
   .sweep-hover::after {
     display: none;
   }
+
+  .pj-win,
+  .pj-pill {
+    transition: opacity 150ms linear;
+  }
+  .pj-art:hover .pj-win { transform: none; }
+  .pj-art:hover .pm-pg,
+  .pj-art:hover .pj-shot {
+    transform: none;
+  }
+  .pj-track { scroll-behavior: auto; }
 
   .theme-knob,
   .metric-bar {
