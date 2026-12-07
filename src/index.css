@@ -98,8 +98,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Fixed nav is ~45px tall; anchored sections need to clear it. */
-    scroll-padding-top: 60px;
+    /* The fixed nav is ~50px tall and every section already has 80px of top
+       padding, so no extra offset: the heading lands ~30px under the nav. */
+    scroll-padding-top: 0;
     /* Kills the grey/blue flash iOS Safari paints over tapped elements. */
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
