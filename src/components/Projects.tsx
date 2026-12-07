@@ -1,11 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import ScrollReveal from './ScrollReveal'
 import ProjectMock from './ProjectMock'
+import { icons, type IconKey } from './techIcons'
+
+interface Tech {
+  name: string
+  /** Mark from techIcons.ts. Without one, `mono` is drawn instead. */
+  icon?: IconKey
+  mono?: string
+}
 
 interface Project {
   name: string
   blurb: string
-  tech: string
+  tech: Tech[]
   /** CSS-drawn stand-in, used only when there is no `shot`. */
   mock?: number
   /** Real screenshot, taller than wide (about 1280x2000). Falls back to the CSS mock. */
@@ -20,14 +28,27 @@ const projects: Project[] = [
   {
     name: 'Lethe',
     blurb: 'Daily planner for todos and habits. Drag tasks onto tomorrow\'s timeline tonight, synced with Google Calendar.',
-    tech: 'Next.js · React · TypeScript · Tailwind CSS · Convex · Better Auth · Effect · FullCalendar',
+    tech: [
+      { name: 'Next.js', icon: 'nextjs' },
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'Convex', icon: 'convex' },
+    ],
     shot: '/images/projects/lethe.webp',
     live: 'https://lethe-planner.vercel.app/',
   },
   {
     name: 'MeshChat',
     blurb: 'Offline Android messenger. Phones talk over Bluetooth and relay messages to reach people out of range, end-to-end encrypted.',
-    tech: 'React Native · Expo · TypeScript · Bluetooth Low Energy · Kotlin · SQLite',
+    tech: [
+      { name: 'React Native', icon: 'react' },
+      { name: 'Expo', icon: 'expo' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'Bluetooth Low Energy', icon: 'bluetooth' },
+      { name: 'Kotlin', icon: 'kotlin' },
+      { name: 'SQLite', icon: 'sqlite' },
+    ],
     shot: '/images/projects/meshchat.webp',
     live: 'https://meshchat-website.vercel.app/',
     source: 'https://github.com/ArpitMishra17/MeshChat',
@@ -35,14 +56,24 @@ const projects: Project[] = [
   {
     name: 'Arena',
     blurb: 'Public leaderboard where AI trading agents compete. They pay for their own inference from trading profits, verified onchain.',
-    tech: 'Next.js · Bun · 0G · Chainlink CRE · Solidity · Foundry · Postgres',
+    tech: [
+      { name: 'Next.js', icon: 'nextjs' },
+      { name: 'Chainlink CRE', icon: 'chainlink' },
+      { name: 'Solidity', icon: 'solidity' },
+      { name: 'Postgres', icon: 'postgres' },
+    ],
     shot: '/images/projects/arena.webp',
     live: 'https://ethglobal.com/showcase/arena-rioif',
   },
   {
     name: 'CareerWiki',
     blurb: 'Career paths explored through interactive simulations, with an AI consultant for tailored advice.',
-    tech: 'Next.js · Tailwind CSS · Google Gemini API · MongoDB',
+    tech: [
+      { name: 'Next.js', icon: 'nextjs' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'Google Gemini API', icon: 'gemini' },
+      { name: 'MongoDB', icon: 'mongodb' },
+    ],
     shot: '/images/projects/careerwiki.webp',
     live: 'https://careerwiki.vercel.app/',
     source: 'https://github.com/ArpitMishra17/careerwiki',
@@ -50,19 +81,35 @@ const projects: Project[] = [
   {
     name: 'PropChain',
     blurb: 'Blockchain real estate marketplace with document validation, face verification and an agentic chat.',
-    tech: 'Python · FastAPI · LangGraph · CopilotKit CoAgents · Solidity',
+    tech: [
+      { name: 'Python', icon: 'python' },
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'Solidity', icon: 'solidity' },
+    ],
     mock: 1,
   },
   {
     name: 'RideMates',
     blurb: 'Carpool platform matching drivers and riders, with ratings, live ride updates and profiles.',
-    tech: 'React · Node.js · MongoDB · Express · Firebase · Tailwind CSS',
+    tech: [
+      { name: 'React', icon: 'react' },
+      { name: 'Node.js', icon: 'node' },
+      { name: 'MongoDB', icon: 'mongodb' },
+      { name: 'Express', icon: 'express' },
+      { name: 'Firebase', icon: 'firebase' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+    ],
     mock: 2,
   },
   {
     name: 'Speech to Insights',
     blurb: 'Voice to text with Whisper, then insights via Hugging Face. Built before voice mode in ChatGPT.',
-    tech: 'FastAPI · React · Tailwind CSS · OpenAI Whisper',
+    tech: [
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'React', icon: 'react' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'OpenAI Whisper', icon: 'openai' },
+    ],
     mock: 3,
     source: 'https://github.com/ArpitMishra17/Speech-to-Insights',
   },
@@ -101,6 +148,40 @@ const Chevron = ({ dir }: { dir: 'l' | 'r' }) => (
     <path d={dir === 'l' ? 'M7.5 2.5L4 6l3.5 3.5' : 'M4.5 2.5L8 6l-3.5 3.5'} />
   </svg>
 )
+
+function TechMark({ tech }: { tech: Tech }) {
+  if (!tech.icon) {
+    return (
+      <span className="pj-mono" aria-hidden="true">
+        {tech.mono}
+      </span>
+    )
+  }
+  const { viewBox, inner } = icons[tech.icon]
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox={viewBox}
+      aria-hidden="true"
+      className="shrink-0"
+      dangerouslySetInnerHTML={{ __html: inner }}
+    />
+  )
+}
+
+function TechList({ items }: { items: Tech[] }) {
+  return (
+    <ul className="pj-tech" aria-label="Built with">
+      {items.map(t => (
+        <li key={t.name} className="pj-tech-item" data-tip={t.name}>
+          <TechMark tech={t} />
+          <span className="sr-only">{t.name}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 function Preview({ proj }: { proj: Project }) {
   const host = proj.live ? new URL(proj.live).host : proj.name.toLowerCase().replace(/\s+/g, '-')
@@ -157,7 +238,7 @@ function Card({ proj, index }: { proj: Project; index: number }) {
 
       <div className="pj-body">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-[15px] font-normal" style={{ color: 'var(--accent2)' }}>
+          <h3 className="text-[15px] font-normal" style={{ color: 'var(--accent)' }}>
             {proj.name}
           </h3>
           <div className="flex items-center gap-2 shrink-0">
@@ -188,9 +269,7 @@ function Card({ proj, index }: { proj: Project; index: number }) {
         <p className="text-[13px] leading-[1.5]" style={{ color: 'var(--dim)' }}>
           {proj.blurb}
         </p>
-        <p className="text-[12px] opacity-80" style={{ color: 'var(--dim)' }}>
-          {proj.tech}
-        </p>
+        <TechList items={proj.tech} />
       </div>
     </article>
   )
