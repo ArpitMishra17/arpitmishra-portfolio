@@ -50,10 +50,22 @@ type Layout = { w: number; h: number; paperW: number; paperH: number; maxTilt: n
 
 const isCompact = () => window.innerWidth < COMPACT_MAX_W
 
+/* Phones are 3x; rendering them at 2x and letting the browser upscale is
+   what made the page look soft there. */
+const pixelRatio = () => Math.min(window.devicePixelRatio || 1, 3)
+
+/* ASPECT is 17/22, so a page height that's a whole multiple of 22 device
+   pixels gives a page that's a whole number of device pixels both ways —
+   one texel per pixel at rest, nothing smeared across a pixel boundary. */
+function snapPaperH(h: number): number {
+  const dpr = pixelRatio()
+  return (Math.max(1, Math.floor((h * dpr) / 22)) * 22) / dpr
+}
+
 /* Full-screen phone layout: the canvas takes whatever box it's given and the
    page is fitted inside it. */
 function compactLayout(w: number, h: number): Layout {
-  const paperH = Math.floor(Math.min(PAGE_H * TARGET_SCALE, h / FRAME_Y, w / COMPACT_FRAME_X / ASPECT))
+  const paperH = snapPaperH(Math.min(PAGE_H * TARGET_SCALE, h / FRAME_Y, w / COMPACT_FRAME_X / ASPECT))
   return { w, h, paperW: paperH * ASPECT, paperH, maxTilt: COMPACT_MAX_TILT }
 }
 
@@ -65,7 +77,7 @@ function computeLayout(): Layout {
   // 2px for the panel border.
   const availW = window.innerWidth - GUTTER * 2 - 2
   const availH = window.innerHeight - GUTTER * 2 - TOOLBAR_H - 2
-  const paperH = Math.floor(Math.min(PAGE_H * TARGET_SCALE, availH / FRAME_Y, availW / FRAME_X / ASPECT))
+  const paperH = snapPaperH(Math.min(PAGE_H * TARGET_SCALE, availH / FRAME_Y, availW / FRAME_X / ASPECT))
   const paperW = paperH * ASPECT
   return { w: Math.round(paperW * FRAME_X), h: Math.round(paperH * FRAME_Y), paperW, paperH, maxTilt: MAX_TILT }
 }
@@ -123,7 +135,7 @@ function makeShadowTexture(): CanvasTexture {
 
 function createViewer(host: HTMLElement, opts: ViewerOpts): Viewer {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.setPixelRatio(pixelRatio())
   renderer.setClearColor(0x000000, 0)
   renderer.autoClear = false
   const canvas = renderer.domElement
@@ -288,10 +300,15 @@ function createViewer(host: HTMLElement, opts: ViewerOpts): Viewer {
     // Slide the page back by however far its nearest edge swings forward, so
     // perspective never pushes it past the frame.
     const push = (ASPECT / 2) * Math.abs(Math.sin(s.spin)) * Math.cos(s.tilt) + 0.5 * Math.abs(Math.sin(s.tilt))
-    paper.position.z = -push
+    // Front face sits exactly on the plane the camera distance is fitted to.
+    paper.position.z = -push - PAPER_THICKNESS / 2
+    // Swap to the full-size scan once zoomed in; at rest the pre-scaled copy
+    // maps one texel to one pixel.
+    const map = s.zoom > 1.001 || !restTex ? fullTex : restTex
+    if (frontMat.map !== map) frontMat.map = map
     shadow.position.set(0, -0.012, -push - 0.12)
     shadow.scale.set(Math.max(Math.abs(Math.cos(s.spin)), 0.04), Math.max(Math.cos(s.tilt), 0.3), 1)
-    camera.position.set(s.camX, s.camY, baseHalfH / TAN_HALF_FOV / s.zoom)
+    camera.position.set(s.camX + snapX, s.camY + snapY, baseHalfH / TAN_HALF_FOV / s.zoom)
     renderer.clear()
     renderer.render(shadowScene, camera)
     renderer.render(scene, camera)
@@ -313,12 +330,65 @@ function createViewer(host: HTMLElement, opts: ViewerOpts): Viewer {
     raf = requestAnimationFrame(frame)
   }
 
+  /* ─── Texture resolution ───
+     The scan is ~2-3x larger than the page is on screen. Left to the GPU,
+     that minification blends two mip levels and the text goes soft, so the
+     page at rest uses a copy downscaled on a canvas to its exact pixel size;
+     the full scan only comes in once zoomed. */
+  let fullTex: Texture | null = null
+  let restTex: CanvasTexture | null = null
+  let snapX = 0
+  let snapY = 0
+  let paperPx = { w: 0, h: 0 }
+
+  function buildRestTexture() {
+    if (!fullTex) return
+    const img = fullTex.image as HTMLImageElement
+    const { w, h } = paperPx
+    restTex?.dispose()
+    restTex = null
+    if (!w || w >= img.width) return
+    // Halve in steps first: a single big drawImage downscale skips pixels.
+    let src: HTMLImageElement | HTMLCanvasElement = img
+    while (src.width / 2 >= w * 1.5) {
+      const c = document.createElement('canvas')
+      c.width = Math.round(src.width / 2)
+      c.height = Math.round(src.height / 2)
+      const ctx = c.getContext('2d')!
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(src, 0, 0, c.width, c.height)
+      src = c
+    }
+    const c = document.createElement('canvas')
+    c.width = w
+    c.height = h
+    const ctx = c.getContext('2d')!
+    ctx.imageSmoothingQuality = 'high'
+    ctx.drawImage(src, 0, 0, w, h)
+    restTex = new CanvasTexture(c)
+    restTex.colorSpace = SRGBColorSpace
+    restTex.anisotropy = renderer.capabilities.getMaxAnisotropy()
+  }
+
   function resize(l: Layout) {
     layout = l
+    renderer.setPixelRatio(pixelRatio())
     renderer.setSize(l.w, l.h)
     camera.aspect = l.w / l.h
     camera.updateProjectionMatrix()
-    baseHalfH = l.h / l.paperH / 2
+    // Work in device pixels so the page's on-screen size is exact even when
+    // the canvas rounds (fractional pixel ratios).
+    const dpr = pixelRatio()
+    const pw = Math.round(l.paperW * dpr)
+    const ph = Math.round(l.paperH * dpr)
+    baseHalfH = canvas.height / ph / 2
+    // Odd leftover space would centre the page on a half pixel; nudge it.
+    snapX = (canvas.width - pw) % 2 ? 0.5 / ph : 0
+    snapY = (canvas.height - ph) % 2 ? 0.5 / ph : 0
+    if (pw !== paperPx.w || ph !== paperPx.h) {
+      paperPx = { w: pw, h: ph }
+      buildRestTexture()
+    }
     ;[s.camXT, s.camYT] = clampCam(s.camXT, s.camYT, s.zoomT)
     s.camX = s.camXT
     s.camY = s.camYT
@@ -337,7 +407,9 @@ function createViewer(host: HTMLElement, opts: ViewerOpts): Viewer {
       }
       tex.colorSpace = SRGBColorSpace
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy()
-      frontMat.map = tex
+      fullTex = tex
+      buildRestTexture()
+      frontMat.map = restTex ?? tex
       frontMat.needsUpdate = true
       const back = makeBackTexture(tex.image as CanvasImageSource)
       backMat.map = back
@@ -520,6 +592,7 @@ function createViewer(host: HTMLElement, opts: ViewerOpts): Viewer {
       canvas.removeEventListener('dblclick', onDblClick)
       canvas.removeEventListener('webglcontextlost', onContextLost)
       textures.forEach(t => t.dispose())
+      restTex?.dispose()
       geometry.dispose()
       shadowGeo.dispose()
       ;[edgeMat, frontMat, backMat, shadowMat].forEach(m => m.dispose())
