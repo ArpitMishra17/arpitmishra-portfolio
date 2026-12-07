@@ -4,6 +4,7 @@ import ScrollReveal from './ScrollReveal'
 const experiences = [
   {
     company: 'Vyazen',
+    logo: '/images/logos/vyazen.webp',
     role: 'Software Development Intern',
     period: 'May 2026 — Present',
     current: true,
@@ -11,6 +12,7 @@ const experiences = [
   },
   {
     company: 'Zed',
+    logo: '/images/logos/zed.webp',
     role: 'Open Source Contributor',
     period: 'Mar 2026 — May 2026',
     current: false,
@@ -18,6 +20,7 @@ const experiences = [
   },
   {
     company: 'Ealana',
+    logo: '/images/logos/ealana.webp',
     role: 'Software Engineering Intern',
     period: 'Jan 2026 — May 2026',
     current: false,
@@ -25,6 +28,7 @@ const experiences = [
   },
   {
     company: 'Aeternik',
+    logo: '/images/logos/aeternik.webp',
     role: 'Software Engineering Intern',
     period: 'Sep 2025 — Jan 2026',
     current: false,
@@ -32,6 +36,7 @@ const experiences = [
   },
   {
     company: 'NALCO',
+    logo: '/images/logos/nalco.webp',
     role: 'Software Engineering Intern',
     period: 'June 2025',
     current: false,
@@ -39,6 +44,7 @@ const experiences = [
   },
   {
     company: 'K J Somaiya College of Engineering',
+    logo: '/images/logos/kjsse.webp',
     role: 'ML Research Intern',
     period: 'Feb 2025 — Present',
     current: false,
@@ -46,6 +52,7 @@ const experiences = [
   },
   {
     company: 'SMLRA',
+    logo: '/images/logos/smlra.webp',
     role: 'Committee Member',
     period: 'Aug 2024 — May 2025',
     current: false,
@@ -53,6 +60,7 @@ const experiences = [
   },
   {
     company: 'Secuodsoft Technologies',
+    logo: '/images/logos/secuodsoft.webp',
     role: 'Python Developer Intern',
     period: 'Dec 2024',
     current: false,
@@ -84,10 +92,10 @@ function PhoneShort({ text }: { text: string }) {
 function renderBulletPoints(htmlLikeText: string) {
   const points = htmlLikeText.split(/<br\s*\/?>/gi).filter(p => p.trim())
   return (
-    <ul className="flex flex-col gap-2 list-none m-0 p-0">
+    <ul className="flex flex-col gap-1.5 list-none m-0 p-0">
       {points.map((point, i) => (
         <li key={i} className="flex items-start gap-2">
-          <span className="mt-[7px] shrink-0 w-[5px] h-[5px] rounded-full" style={{ background: 'var(--accent)' }} />
+          <span className="mt-[7px] shrink-0 w-1 h-1 rounded-full" style={{ background: 'var(--accent)' }} />
           <span>{point.trim()}</span>
         </li>
       ))}
@@ -96,7 +104,7 @@ function renderBulletPoints(htmlLikeText: string) {
 }
 
 export default function Experience() {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(0)
 
   const toggle = (i: number) => {
     setExpandedIndex(prev => (prev === i ? null : i))
@@ -105,7 +113,7 @@ export default function Experience() {
   return (
     <section className="py-20 border-b" style={{ borderColor: 'var(--border)' }} id="experience">
       <div className="max-w-[1060px] mx-auto px-5 md:px-8">
-        <div className="mb-10">
+        <div className="mb-8">
           <h2
             className="text-[clamp(24px,3vw,32px)] tracking-[3px] uppercase font-medium"
             style={{ color: 'var(--fg)' }}
@@ -116,88 +124,84 @@ export default function Experience() {
         </div>
 
         <ScrollReveal stagger>
-          <div
-            className="flex flex-col"
-            style={{ gap: '1px', background: 'var(--border)', border: '1px solid var(--border)' }}
-          >
+          <div className="flex flex-col">
             {experiences.map((exp, i) => {
               const isOpen = expandedIndex === i
               const panelId = `experience-panel-${i}`
               return (
                 <div
                   key={i}
-                  className="reveal sweep-hover hover-cell relative flex flex-col gap-3 p-6 px-7 select-none"
+                  className="reveal craft-row relative -mx-3 flex items-start gap-3.5 px-3 py-[18px] select-none md:-mx-6 md:px-6"
                 >
-                  {exp.current && (
-                    <div
-                      aria-hidden="true"
-                      className="absolute top-0 left-0 w-[3px] h-full"
-                      style={{ background: 'var(--accent)' }}
-                    />
-                  )}
-                  {/* Stretched pseudo-element: the whole row is the hit area,
-                      while the button itself only wraps the header line.
-                      The button must never get a transform: a transform turns it
-                      into the containing block for its ::after, which would shrink
-                      the hit area mid-press and swallow the click. Press feedback
-                      goes on the inner content instead (group-active). */}
-                  <button
-                    type="button"
-                    className="group w-full text-left cursor-pointer after:absolute after:inset-0 after:content-['']"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggle(i)}
-                  >
-                    <div className="flex items-baseline gap-x-3 origin-left transition-transform duration-[120ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.98] motion-reduce:group-active:scale-100">
-                      <div className="flex flex-wrap items-baseline gap-x-3 flex-1">
+                  <img
+                    src={exp.logo}
+                    alt=""
+                    width={28}
+                    height={28}
+                    loading="lazy"
+                    decoding="async"
+                    data-active={exp.current || isOpen}
+                    className="exp-logo size-7 shrink-0 rounded-md object-cover"
+                  />
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    {/* Stretched pseudo-element: the whole row is the hit area,
+                        while the button itself only wraps the header line.
+                        The button must never get a transform: a transform turns it
+                        into the containing block for its ::after, which would shrink
+                        the hit area mid-press and swallow the click. Press feedback
+                        goes on the inner content instead (group-active). */}
+                    <button
+                      type="button"
+                      className="group w-full text-left cursor-pointer after:absolute after:inset-0 after:content-['']"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggle(i)}
+                    >
+                      <div className="flex items-center gap-x-3 origin-left transition-transform duration-[120ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.98] motion-reduce:group-active:scale-100">
                         <span
-                          className="text-[22px] md:text-[26px] tracking-wider"
+                          className="flex-1 text-[17px] md:text-[20px] leading-7 tracking-wider"
                           style={{
                             fontFamily: "'Geist Pixel', 'Geist Mono', monospace",
                             color: 'var(--fg)',
                           }}
                         >
-                          <PhoneShort text={exp.role} />
+                          <PhoneShort text={exp.company} />
                         </span>
-                        <span
-                          className="text-[15px] md:text-[18px] italic"
-                          style={{ color: 'var(--accent)' }}
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                          style={{
+                            color: 'var(--dim)',
+                            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                          }}
                         >
-                          @ <PhoneShort text={exp.company} />
-                        </span>
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
                       </div>
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
-                        style={{
-                          color: 'var(--dim)',
-                          transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                        }}
-                      >
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
+                    </button>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 pb-0.5">
+                      <span className="text-[13px] md:text-[14px]" style={{ color: 'var(--fg)' }}>
+                        <PhoneShort text={exp.role} />
+                      </span>
+                      <span className="text-[11px] tracking-[1.5px] uppercase" style={{ color: 'var(--dim)' }}>
+                        {exp.period}
+                      </span>
                     </div>
-                  </button>
-                  <div
-                    className="text-[12px] tracking-[2px] uppercase"
-                    style={{ color: 'var(--dim)' }}
-                  >
-                    {exp.period}
-                  </div>
-                  <div id={panelId} className="accordion" data-open={isOpen}>
-                    <div>
-                      <div
-                        className="text-[15px] leading-[1.7] mt-1"
-                        style={{ color: 'var(--dim)' }}
-                      >
-                        {renderBulletPoints(exp.desc)}
+                    <div id={panelId} className="accordion" data-open={isOpen}>
+                      <div>
+                        <div
+                          className="text-[13px] md:text-[14px] leading-[1.65] mt-3 pb-1"
+                          style={{ color: 'var(--dim)' }}
+                        >
+                          {renderBulletPoints(exp.desc)}
+                        </div>
                       </div>
                     </div>
                   </div>

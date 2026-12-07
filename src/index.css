@@ -197,6 +197,16 @@
     transition: background var(--dur-ui) var(--ease-out);
   }
 
+  /* Experience logos: full colour always; the current role (or an open row) gets a teal ring. */
+  .exp-logo {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 16%, transparent);
+    transition: box-shadow var(--dur-ui) var(--ease-out);
+  }
+
+  .exp-logo[data-active='true'] {
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
   .hover-cell {
     background: var(--bg2);
     transition: background var(--dur-ui) var(--ease-out);
