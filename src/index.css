@@ -80,6 +80,16 @@
   --strip-h: 38px;
 }
 
+/* The hero dither keeps the photo's own colours, so its near-black shadows
+   sit like a hole in the cream page. In light mode, lift it a step and push
+   saturation back up so it brightens without fading; dark mode is untouched. */
+.hero-dither {
+  transition: filter var(--dur-reveal) var(--ease-out);
+}
+[data-theme="light"] .hero-dither {
+  filter: contrast(0.8) brightness(1.3) saturate(1.3);
+}
+
 [data-theme="light"] {
   --bg: #f4f1ea;
   --bg2: #eae7df;

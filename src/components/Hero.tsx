@@ -45,7 +45,7 @@ export default function Hero() {
       className="min-h-[100svh] grid grid-cols-1 md:grid-cols-2 items-center border-b"
       style={{ borderColor: 'var(--border)' }}
     >
-      <div className="relative overflow-hidden w-full h-full hidden md:flex items-center justify-center">
+      <div className="hero-dither relative overflow-hidden w-full h-full hidden md:flex items-center justify-center">
         {isDesktop && (
           <Suspense fallback={null}>
             <AsciiShader />
