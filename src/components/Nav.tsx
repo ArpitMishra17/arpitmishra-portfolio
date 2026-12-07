@@ -7,7 +7,7 @@ interface NavProps {
   shifted?: boolean
 }
 
-const SECTIONS = ['experience', 'projects', 'tech', 'blog', 'contact']
+const SECTIONS = ['experience', 'projects', 'craft', 'blog', 'contact']
 
 export default function Nav({ theme, onToggleTheme, shifted = false }: NavProps) {
   const location = useLocation()

@@ -192,6 +192,11 @@
     transition: color var(--dur-ui) var(--ease-out);
   }
 
+  /* Row in the Craft list: no box at rest, a tint on hover. Square corners, like everything else. */
+  .craft-row {
+    transition: background var(--dur-ui) var(--ease-out);
+  }
+
   .hover-cell {
     background: var(--bg2);
     transition: background var(--dur-ui) var(--ease-out);
@@ -788,7 +793,8 @@
     text-decoration: none;
   }
 
-  .hover-cell:hover {
+  .hover-cell:hover,
+  .craft-row:hover {
     background: var(--cell-hover);
   }
 
