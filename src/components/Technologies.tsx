@@ -75,8 +75,8 @@ function Logo({ icon }: { icon: IconKey }) {
   const { viewBox, inner } = icons[icon]
   return (
     <svg
-      width="20"
-      height="20"
+      width="18"
+      height="18"
       viewBox={viewBox}
       aria-hidden="true"
       className="shrink-0"
@@ -85,36 +85,41 @@ function Logo({ icon }: { icon: IconKey }) {
   )
 }
 
+const total = groups.reduce((n, g) => n + g.items.length, 0)
+
 export default function Technologies() {
   return (
     <section className="py-20 border-b" style={{ borderColor: 'var(--border)' }} id="craft">
       <div className="max-w-[1060px] mx-auto px-5 md:px-8">
-        <div className="mb-8 md:mb-10">
+        <div className="mb-8">
           <h2
             className="text-[clamp(24px,3vw,32px)] tracking-[3px] uppercase font-medium"
             style={{ color: 'var(--fg)' }}
           >
             Craft
           </h2>
-          <p className="mt-3 text-[14px]" style={{ color: 'var(--dim)' }}>
-            The languages and tools I use every day.
-          </p>
+          <span className="text-[12px] mt-1 inline-block" style={{ color: 'var(--accent)' }}>
+            {total} tools
+          </span>
         </div>
 
         <ul className="flex flex-col">
           {groups.map(group => (
             <li
               key={group.title}
-              className="craft-row -mx-3 flex flex-col gap-3 px-3 py-5 md:-mx-6 md:flex-row md:items-center md:justify-between md:gap-8 md:px-6 md:py-6"
+              className="craft-row -mx-3 flex flex-col gap-2.5 px-3 py-[18px] md:-mx-6 md:flex-row md:items-center md:justify-between md:gap-8 md:px-6"
             >
-              <div className="text-[15px]" style={{ color: 'var(--fg)' }}>
+              <div
+                className="text-[17px] md:text-[20px] leading-7 tracking-wider"
+                style={{ fontFamily: "'Geist Pixel', 'Geist Mono', monospace", color: 'var(--fg)' }}
+              >
                 {group.title}
               </div>
-              <ul className="flex flex-wrap gap-x-6 gap-y-3 md:justify-end">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2.5 md:justify-end">
                 {group.items.map(item => (
                   <li
                     key={item.name}
-                    className="flex items-center gap-2.5 text-[14px] cursor-default"
+                    className="flex items-center gap-2 text-[13px] md:text-[14px] cursor-default"
                     style={{ color: 'var(--fg)' }}
                   >
                     <Logo icon={item.icon} />
