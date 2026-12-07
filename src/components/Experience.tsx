@@ -89,6 +89,9 @@ function PhoneShort({ text }: { text: string }) {
   )
 }
 
+// Roles shown before the "show more" toggle (the list is newest first).
+const INITIAL_VISIBLE = 4
+
 function renderBulletPoints(htmlLikeText: string) {
   const points = htmlLikeText.split(/<br\s*\/?>/gi).filter(p => p.trim())
   return (
@@ -105,10 +108,95 @@ function renderBulletPoints(htmlLikeText: string) {
 
 export default function Experience() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(0)
+  const [showAll, setShowAll] = useState(false)
 
   const toggle = (i: number) => {
     setExpandedIndex(prev => (prev === i ? null : i))
   }
+
+  const rows = experiences.map((exp, i) => {
+    const isOpen = expandedIndex === i
+    const panelId = `experience-panel-${i}`
+    return (
+      <div
+        key={i}
+        className={`${i < INITIAL_VISIBLE ? 'reveal ' : ''}craft-row relative -mx-3 flex items-start gap-3.5 px-3 py-[18px] select-none md:-mx-6 md:px-6`}
+      >
+        <img
+          src={exp.logo}
+          alt=""
+          width={28}
+          height={28}
+          loading="lazy"
+          decoding="async"
+          data-active={exp.current || isOpen}
+          className="exp-logo size-7 shrink-0 rounded-md object-cover"
+        />
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          {/* Stretched pseudo-element: the whole row is the hit area,
+              while the button itself only wraps the header line.
+              The button must never get a transform: a transform turns it
+              into the containing block for its ::after, which would shrink
+              the hit area mid-press and swallow the click. Press feedback
+              goes on the inner content instead (group-active). */}
+          <button
+            type="button"
+            className="group w-full text-left cursor-pointer after:absolute after:inset-0 after:content-['']"
+            aria-expanded={isOpen}
+            aria-controls={panelId}
+            onClick={() => toggle(i)}
+          >
+            <div className="flex items-center gap-x-3 origin-left transition-transform duration-[120ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.98] motion-reduce:group-active:scale-100">
+              <span
+                className="flex-1 text-[17px] md:text-[20px] leading-7 tracking-wider"
+                style={{
+                  fontFamily: "'Geist Pixel', 'Geist Mono', monospace",
+                  color: 'var(--fg)',
+                }}
+              >
+                <PhoneShort text={exp.company} />
+              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                style={{
+                  color: 'var(--dim)',
+                  transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                }}
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </button>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 pb-0.5">
+            <span className="text-[13px] md:text-[14px]" style={{ color: 'var(--fg)' }}>
+              <PhoneShort text={exp.role} />
+            </span>
+            <span className="text-[11px] tracking-[1.5px] uppercase" style={{ color: 'var(--dim)' }}>
+              {exp.period}
+            </span>
+          </div>
+          <div id={panelId} className="accordion" data-open={isOpen}>
+            <div>
+              <div
+                className="text-[13px] md:text-[14px] leading-[1.65] mt-3 pb-1"
+                style={{ color: 'var(--dim)' }}
+              >
+                {renderBulletPoints(exp.desc)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  })
 
   return (
     <section className="py-20 border-b" style={{ borderColor: 'var(--border)' }} id="experience">
@@ -125,90 +213,35 @@ export default function Experience() {
 
         <ScrollReveal stagger>
           <div className="flex flex-col">
-            {experiences.map((exp, i) => {
-              const isOpen = expandedIndex === i
-              const panelId = `experience-panel-${i}`
-              return (
-                <div
-                  key={i}
-                  className="reveal craft-row relative -mx-3 flex items-start gap-3.5 px-3 py-[18px] select-none md:-mx-6 md:px-6"
-                >
-                  <img
-                    src={exp.logo}
-                    alt=""
-                    width={28}
-                    height={28}
-                    loading="lazy"
-                    decoding="async"
-                    data-active={exp.current || isOpen}
-                    className="exp-logo size-7 shrink-0 rounded-md object-cover"
-                  />
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    {/* Stretched pseudo-element: the whole row is the hit area,
-                        while the button itself only wraps the header line.
-                        The button must never get a transform: a transform turns it
-                        into the containing block for its ::after, which would shrink
-                        the hit area mid-press and swallow the click. Press feedback
-                        goes on the inner content instead (group-active). */}
-                    <button
-                      type="button"
-                      className="group w-full text-left cursor-pointer after:absolute after:inset-0 after:content-['']"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => toggle(i)}
-                    >
-                      <div className="flex items-center gap-x-3 origin-left transition-transform duration-[120ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.98] motion-reduce:group-active:scale-100">
-                        <span
-                          className="flex-1 text-[17px] md:text-[20px] leading-7 tracking-wider"
-                          style={{
-                            fontFamily: "'Geist Pixel', 'Geist Mono', monospace",
-                            color: 'var(--fg)',
-                          }}
-                        >
-                          <PhoneShort text={exp.company} />
-                        </span>
-                        <svg
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
-                          style={{
-                            color: 'var(--dim)',
-                            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                          }}
-                        >
-                          <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                      </div>
-                    </button>
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 pb-0.5">
-                      <span className="text-[13px] md:text-[14px]" style={{ color: 'var(--fg)' }}>
-                        <PhoneShort text={exp.role} />
-                      </span>
-                      <span className="text-[11px] tracking-[1.5px] uppercase" style={{ color: 'var(--dim)' }}>
-                        {exp.period}
-                      </span>
-                    </div>
-                    <div id={panelId} className="accordion" data-open={isOpen}>
-                      <div>
-                        <div
-                          className="text-[13px] md:text-[14px] leading-[1.65] mt-3 pb-1"
-                          style={{ color: 'var(--dim)' }}
-                        >
-                          {renderBulletPoints(exp.desc)}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
+            {rows.slice(0, INITIAL_VISIBLE)}
+            <div className="accordion" data-open={showAll} inert={!showAll}>
+              <div>{rows.slice(INITIAL_VISIBLE)}</div>
+            </div>
           </div>
+          <button
+            type="button"
+            className="hover-accent mt-3 inline-flex cursor-pointer items-center gap-2 text-[12px] tracking-[2px] uppercase"
+            style={{ color: 'var(--dim)' }}
+            aria-expanded={showAll}
+            onClick={() => setShowAll(v => !v)}
+          >
+            {showAll ? 'Show less' : `Show ${experiences.length - INITIAL_VISIBLE} more roles`}
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+              style={{ transform: showAll ? 'rotate(180deg)' : 'rotate(0deg)' }}
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
         </ScrollReveal>
       </div>
     </section>
