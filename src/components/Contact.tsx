@@ -45,7 +45,7 @@ const links = [
 
 export default function Contact() {
   return (
-    <div>
+    <div className="mt-20 pt-20 border-t" style={{ borderColor: 'var(--border)' }}>
       <div className="mb-10">
         <h2
           className="text-[clamp(24px,3vw,32px)] tracking-[3px] uppercase font-medium"
@@ -55,7 +55,7 @@ export default function Contact() {
         </h2>
       </div>
 
-      <div className="flex flex-col items-center md:flex-row md:justify-center gap-4 md:gap-6 py-5">
+      <div className="flex flex-col items-center md:flex-row md:flex-wrap md:justify-center gap-5 md:gap-x-10 md:gap-y-5">
         {links.map((link, i) => (
           <a
             key={i}
@@ -71,7 +71,7 @@ export default function Contact() {
       </div>
 
       <div
-        className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mt-4 pt-6 border-t text-[13px]"
+        className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mt-12 pt-8 border-t text-[13px]"
         style={{ borderColor: 'var(--border)' }}
       >
         <span className="ssh-hand">try it in your terminal</span>
