@@ -26,6 +26,18 @@ interface Project {
 // the buttons and the hover pill appear on their own.
 const projects: Project[] = [
   {
+    name: 'Airwise',
+    blurb: 'Flighty-style flight tracker for Android. A day and night globe, live delays and a passport of every trip.',
+    tech: [
+      { name: 'Kotlin', icon: 'kotlin' },
+      { name: 'Android', icon: 'android' },
+      { name: 'Next.js', icon: 'nextjs' },
+      { name: 'TypeScript', icon: 'typescript' },
+    ],
+    shot: '/images/projects/airwise.webp',
+    live: 'https://airwise-flight-app.vercel.app/',
+  },
+  {
     name: 'Lethe',
     blurb: 'Daily planner for todos and habits. Drag tasks onto tomorrow\'s timeline tonight, synced with Google Calendar.',
     tech: [
