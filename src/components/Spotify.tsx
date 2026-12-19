@@ -9,7 +9,7 @@ export default function Spotify() {
   return (
     <div className="mb-10">
       <div
-        className="text-[11px] tracking-[2.5px] uppercase mb-6 flex justify-between items-center"
+        className="text-[13px] tracking-[2.5px] uppercase mb-6 flex justify-between items-center"
         style={{ color: 'var(--dim)' }}
       >
         <span>What I am listening to...(still in development)</span>
@@ -37,25 +37,25 @@ export default function Spotify() {
           </div>
           <div className="flex-1 min-w-0">
             <div
-              className="text-[11px] tracking-[1.5px] uppercase mb-1 flex items-center gap-1.5"
+              className="text-[13px] tracking-[1.5px] uppercase mb-1 flex items-center gap-1.5"
               style={{ color: 'var(--green)' }}
             >
               <span className="text-[13px]">♫</span> Now Playing
             </div>
             <div
-              className="text-[15px] whitespace-nowrap overflow-hidden text-ellipsis"
+              className="text-[17px] whitespace-nowrap overflow-hidden text-ellipsis"
               style={{ color: 'var(--fg)' }}
             >
               Resonance
             </div>
             <div
-              className="text-[13px] whitespace-nowrap overflow-hidden text-ellipsis"
+              className="text-[15px] whitespace-nowrap overflow-hidden text-ellipsis"
               style={{ color: 'var(--dim)' }}
             >
               Home
             </div>
             <div
-              className="text-[12px] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis opacity-50"
+              className="text-[14px] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis opacity-50"
               style={{ color: 'var(--dim)' }}
             >
               Odyssey
@@ -78,7 +78,7 @@ export default function Spotify() {
         {/* Recent Tracks */}
         <div className="p-6" style={{ background: 'var(--bg2)' }}>
           <div
-            className="text-[11px] tracking-[1.5px] uppercase mb-3"
+            className="text-[13px] tracking-[1.5px] uppercase mb-3"
             style={{ color: 'var(--dim)' }}
           >
             Recently Played
@@ -86,18 +86,18 @@ export default function Spotify() {
           {recentTracks.map((track, i) => (
             <div
               key={i}
-              className="hover-cell flex justify-between items-center py-2 text-[13px] transition-[transform,background] duration-200 hover:translate-x-1.5"
+              className="hover-cell flex justify-between items-center py-2 text-[15px] transition-[transform,background] duration-200 hover:translate-x-1.5"
               style={{
                 borderBottom: i < recentTracks.length - 1 ? '1px solid var(--border)' : 'none',
               }}
             >
               <div>
                 <div style={{ color: 'var(--fg)' }}>{track.name}</div>
-                <div className="text-[12px]" style={{ color: 'var(--dim)' }}>
+                <div className="text-[14px]" style={{ color: 'var(--dim)' }}>
                   {track.artist}
                 </div>
               </div>
-              <div className="font-mono tabular-nums text-[12px] shrink-0" style={{ color: 'var(--dim)' }}>
+              <div className="font-mono tabular-nums text-[14px] shrink-0" style={{ color: 'var(--dim)' }}>
                 {track.time}
               </div>
             </div>

@@ -66,7 +66,7 @@ export default function Hero() {
             software engineer
           </div>
 
-          <p className="leading-[1.8] text-[14px] max-w-[440px] mb-8 mt-8" style={{ color: 'var(--dim)' }}>
+          <p className="leading-[1.8] text-[16px] max-w-[440px] mb-8 mt-8" style={{ color: 'var(--dim)' }}>
             I like building software that's both technically interesting and thoughtfully designed.<br /><br />
             Lately, I've been exploring AI applications, learning new technologies, and taking
             on problems that keep me curious.
@@ -79,7 +79,7 @@ export default function Hero() {
               onPointerEnter={preloadResume}
               onFocus={preloadResume}
               aria-haspopup="dialog"
-              className="hover-outline pressable inline-flex items-center gap-1.5 px-5 py-2.5 text-[13px] tracking-wider select-none cursor-pointer"
+              className="hover-outline pressable inline-flex items-center gap-1.5 px-5 py-2.5 text-[15px] tracking-wider select-none cursor-pointer"
             >
               <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM6 20V4h7v5h5v11H6z" />

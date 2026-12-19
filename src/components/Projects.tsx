@@ -250,7 +250,7 @@ function Card({ proj, index }: { proj: Project; index: number }) {
 
       <div className="pj-body">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-[15px] font-normal" style={{ color: 'var(--accent)' }}>
+          <h3 className="text-[17px] font-normal" style={{ color: 'var(--accent)' }}>
             {proj.name}
           </h3>
           <div className="flex items-center gap-2 shrink-0">
@@ -259,7 +259,7 @@ function Card({ proj, index }: { proj: Project; index: number }) {
                 href={proj.live}
                 target="_blank"
                 rel="noreferrer"
-                className="hover-outline pressable inline-flex items-center gap-1.5 text-[12px] px-2.5 py-1 tracking-wider"
+                className="hover-outline pressable inline-flex items-center gap-1.5 text-[14px] px-2.5 py-1 tracking-wider"
                 style={{ textDecoration: 'none' }}
               >
                 live <Arrow size={10} />
@@ -270,7 +270,7 @@ function Card({ proj, index }: { proj: Project; index: number }) {
                 href={proj.source}
                 target="_blank"
                 rel="noreferrer"
-                className="hover-outline pressable text-[12px] px-2.5 py-1 tracking-wider"
+                className="hover-outline pressable text-[14px] px-2.5 py-1 tracking-wider"
                 style={{ textDecoration: 'none' }}
               >
                 source
@@ -278,7 +278,7 @@ function Card({ proj, index }: { proj: Project; index: number }) {
             )}
           </div>
         </div>
-        <p className="text-[13px] leading-[1.5]" style={{ color: 'var(--dim)' }}>
+        <p className="text-[15px] leading-[1.5]" style={{ color: 'var(--dim)' }}>
           {proj.blurb}
         </p>
         <TechList items={proj.tech} />

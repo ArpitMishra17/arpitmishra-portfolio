@@ -60,7 +60,7 @@ export default function Contact() {
           <a
             key={i}
             href={link.href}
-            className="hover-accent pressable text-[13px] select-none break-words min-w-0"
+            className="hover-accent pressable text-[15px] select-none break-words min-w-0"
           >
             <span className="mr-1.5" style={{ color: 'var(--dim)' }}>
               {link.icon}
@@ -71,7 +71,7 @@ export default function Contact() {
       </div>
 
       <div
-        className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mt-12 pt-8 border-t text-[13px]"
+        className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mt-12 pt-8 border-t text-[15px]"
         style={{ borderColor: 'var(--border)' }}
       >
         <span className="ssh-hand">try it in your terminal</span>

@@ -67,7 +67,7 @@ function ChartRow({ tool, value, repoLabel }: { tool: ToolData; value: number | 
             loading="lazy"
           />
         )}
-        <span className="text-[13px] truncate" style={{ color: 'var(--fg)' }}>
+        <span className="text-[15px] truncate" style={{ color: 'var(--fg)' }}>
           {tool.name}
         </span>
       </span>
@@ -84,7 +84,7 @@ function ChartRow({ tool, value, repoLabel }: { tool: ToolData; value: number | 
         />
       </div>
       <span
-        className="text-right font-mono text-[12px] tabular-nums"
+        className="text-right font-mono text-[14px] tabular-nums"
         style={{ color: 'var(--dim)', opacity: isNA ? 0.6 : 1 }}
         title={isNA ? `${tool.name} — emits no call edges for TypeScript` : `${tool.name} — ${value?.toFixed(1)} on ${repoLabel}`}
       >
@@ -113,7 +113,7 @@ function Chart({
     <div className="my-8 overflow-hidden" style={{ border: '1px solid var(--border)', background: 'var(--bg2)' }}>
       <div className="p-6">
         <div className="flex flex-wrap gap-3 items-center justify-between mb-6">
-          <span className="text-[11px] tracking-[1.5px] uppercase" style={{ color: 'var(--dim)' }}>
+          <span className="text-[13px] tracking-[1.5px] uppercase" style={{ color: 'var(--dim)' }}>
             {title}
           </span>
           <div className="inline-flex" style={{ border: '1px solid var(--border)', background: 'var(--bg)' }}>
@@ -123,7 +123,7 @@ function Chart({
                 type="button"
                 onClick={() => setRepo(r)}
                 aria-pressed={repo === r}
-                className="px-3 py-1.5 text-[11px] tracking-[1.5px] uppercase transition-colors duration-200 pressable"
+                className="px-3 py-1.5 text-[13px] tracking-[1.5px] uppercase transition-colors duration-200 pressable"
                 style={{
                   background: repo === r ? 'var(--accent)' : 'transparent',
                   color: repo === r ? 'var(--bg)' : 'var(--dim)',
@@ -140,10 +140,10 @@ function Chart({
         {panels.map(panel => (
           <div key={panel.metric} className="mb-6 last:mb-0">
             <div className="mb-3">
-              <span className="text-[13px] font-medium" style={{ color: 'var(--fg)' }}>
+              <span className="text-[15px] font-medium" style={{ color: 'var(--fg)' }}>
                 {panel.label}
               </span>
-              <span className="text-[12px] ml-2" style={{ color: 'var(--dim)' }}>
+              <span className="text-[14px] ml-2" style={{ color: 'var(--dim)' }}>
                 {panel.desc}
               </span>
             </div>
@@ -157,7 +157,7 @@ function Chart({
           </div>
         ))}
 
-        <div className="mt-6 pt-4 text-[12px] leading-[1.6]" style={{ borderTop: '1px solid var(--border)', color: 'var(--dim)' }}>
+        <div className="mt-6 pt-4 text-[14px] leading-[1.6]" style={{ borderTop: '1px solid var(--border)', color: 'var(--dim)' }}>
           {cap}
         </div>
       </div>

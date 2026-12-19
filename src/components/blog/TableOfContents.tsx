@@ -29,7 +29,7 @@ export function TableOfContents({ items, className, showHeader = true }: Props) 
 
   return (
     <nav aria-label="On this page" className={className}>
-      {showHeader && <p className="text-[11px] tracking-[1.5px] uppercase mb-3" style={{ color: 'var(--dim)' }}>On this page</p>}
+      {showHeader && <p className="text-[13px] tracking-[1.5px] uppercase mb-3" style={{ color: 'var(--dim)' }}>On this page</p>}
       <ul className="list-none m-0 p-0 flex flex-col gap-1">
         {items.map(item => {
           const isActive = activeSlug === item.slug
@@ -38,7 +38,7 @@ export function TableOfContents({ items, className, showHeader = true }: Props) 
             <li key={item.slug} className={indentClass}>
               <a
                 href={`#${item.slug}`}
-                className={`flex items-center gap-2 py-1 text-[13px] leading-snug tabular-nums transition-colors duration-200 pressable ${isActive ? '' : 'hover:text-[var(--fg)]'}`}
+                className={`flex items-center gap-2 py-1 text-[15px] leading-snug tabular-nums transition-colors duration-200 pressable ${isActive ? '' : 'hover:text-[var(--fg)]'}`}
                 style={{
                   color: isActive ? 'var(--accent)' : 'var(--dim)',
                   textDecoration: 'none',

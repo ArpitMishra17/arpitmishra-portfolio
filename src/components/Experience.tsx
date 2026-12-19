@@ -148,7 +148,7 @@ export default function Experience() {
           >
             <div className="flex items-center gap-x-3 origin-left transition-transform duration-[120ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.98] motion-reduce:group-active:scale-100">
               <span
-                className="flex-1 text-[17px] md:text-[20px] leading-7 tracking-wider"
+                className="flex-1 text-[19px] md:text-[22px] leading-7 tracking-wider"
                 style={{
                   fontFamily: "'Geist Pixel', 'Geist Mono', monospace",
                   color: 'var(--fg)',
@@ -176,17 +176,17 @@ export default function Experience() {
             </div>
           </button>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 pb-0.5">
-            <span className="text-[13px] md:text-[14px]" style={{ color: 'var(--fg)' }}>
+            <span className="text-[15px] md:text-[16px]" style={{ color: 'var(--fg)' }}>
               <PhoneShort text={exp.role} />
             </span>
-            <span className="text-[11px] tracking-[1.5px] uppercase" style={{ color: 'var(--dim)' }}>
+            <span className="text-[13px] tracking-[1.5px] uppercase" style={{ color: 'var(--dim)' }}>
               {exp.period}
             </span>
           </div>
           <div id={panelId} className="accordion" data-open={isOpen}>
             <div>
               <div
-                className="text-[13px] md:text-[14px] leading-[1.65] mt-3 pb-1"
+                className="text-[15px] md:text-[16px] leading-[1.65] mt-3 pb-1"
                 style={{ color: 'var(--dim)' }}
               >
                 {renderBulletPoints(exp.desc)}
@@ -220,7 +220,7 @@ export default function Experience() {
           </div>
           <button
             type="button"
-            className="hover-accent mt-3 inline-flex cursor-pointer items-center gap-2 text-[12px] tracking-[2px] uppercase"
+            className="hover-accent mt-3 inline-flex cursor-pointer items-center gap-2 text-[14px] tracking-[2px] uppercase"
             style={{ color: 'var(--dim)' }}
             aria-expanded={showAll}
             onClick={() => setShowAll(v => !v)}

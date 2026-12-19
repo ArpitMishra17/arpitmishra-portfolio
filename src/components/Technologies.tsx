@@ -110,7 +110,7 @@ export default function Technologies() {
               className="craft-row -mx-3 flex flex-col gap-2.5 px-3 py-[18px] md:-mx-6 md:flex-row md:items-center md:justify-between md:gap-8 md:px-6"
             >
               <div
-                className="text-[17px] md:text-[20px] leading-7 tracking-wider"
+                className="text-[19px] md:text-[22px] leading-7 tracking-wider"
                 style={{ fontFamily: "'Geist Pixel', 'Geist Mono', monospace", color: 'var(--fg)' }}
               >
                 {group.title}
@@ -119,7 +119,7 @@ export default function Technologies() {
                 {group.items.map(item => (
                   <li
                     key={item.name}
-                    className="flex items-center gap-2 text-[13px] md:text-[14px] cursor-default"
+                    className="flex items-center gap-2 text-[15px] md:text-[16px] cursor-default"
                     style={{ color: 'var(--fg)' }}
                   >
                     <Logo icon={item.icon} />

@@ -15,7 +15,7 @@ export default function Blog() {
           <span className="text-[12px] mt-1 inline-block" style={{ color: 'var(--accent)' }}>
             {posts.length} {posts.length === 1 ? 'post' : 'posts'}
           </span>
-          <p className="text-[14px] leading-[1.8] max-w-[440px] mt-6" style={{ color: 'var(--dim)' }}>
+          <p className="text-[16px] leading-[1.8] max-w-[440px] mt-6" style={{ color: 'var(--dim)' }}>
             Notes on the code graph, benchmarks, and things I learn while building.
           </p>
         </div>
@@ -31,25 +31,25 @@ export default function Blog() {
               >
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-[11px] tracking-[2px] uppercase" style={{ color: 'var(--dim)' }}>
+                    <span className="text-[13px] tracking-[2px] uppercase" style={{ color: 'var(--dim)' }}>
                       {formatDate(post.publishedAt)}
                     </span>
-                    <span className="text-[11px]" style={{ color: 'var(--border)' }}>
+                    <span className="text-[13px]" style={{ color: 'var(--border)' }}>
                       ·
                     </span>
-                    <span className="text-[11px] tracking-[1.5px] uppercase" style={{ color: 'var(--accent)' }}>
+                    <span className="text-[13px] tracking-[1.5px] uppercase" style={{ color: 'var(--accent)' }}>
                       {post.readTime} min
                     </span>
                   </div>
 
                   <h3
-                    className="text-[18px] md:text-[20px] leading-[1.35] tracking-wide"
+                    className="text-[20px] md:text-[22px] leading-[1.35] tracking-wide"
                     style={{ fontFamily: "'Geist Pixel', 'Geist Mono', monospace", color: 'var(--fg)' }}
                   >
                     {post.title}
                   </h3>
 
-                  <p className="text-[13px] leading-[1.6] max-w-[640px]" style={{ color: 'var(--dim)' }}>
+                  <p className="text-[15px] leading-[1.6] max-w-[640px]" style={{ color: 'var(--dim)' }}>
                     {post.description}
                   </p>
                 </div>
@@ -58,7 +58,7 @@ export default function Blog() {
           </div>
         ) : (
           <div className="py-12 text-center" style={{ border: '1px solid var(--border)', background: 'var(--bg2)' }}>
-            <p className="text-[14px]" style={{ color: 'var(--dim)' }}>
+            <p className="text-[16px]" style={{ color: 'var(--dim)' }}>
               No posts yet.
             </p>
           </div>

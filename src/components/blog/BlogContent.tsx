@@ -58,7 +58,7 @@ export function BlogContent({ content }: BlogContentProps) {
         elements.push(
           <code
             key={`c-${keyIndex++}`}
-            className="px-1.5 py-0.5 text-[12px] font-mono"
+            className="px-1.5 py-0.5 text-[14px] font-mono"
             style={{ background: 'var(--bg2)', border: '1px solid var(--border)', color: 'var(--accent2)' }}
           >
             {match[7]}
@@ -147,11 +147,11 @@ export function BlogContent({ content }: BlogContentProps) {
           elements.push(
             <div key={`code-${i}`} className="my-8 overflow-hidden" style={{ border: '1px solid var(--border)', background: 'var(--bg2)' }}>
               {codeBlockLang && (
-                <div className="px-4 py-2 text-[11px] tracking-[1.5px] uppercase" style={{ color: 'var(--dim)', borderBottom: '1px solid var(--border)' }}>
+                <div className="px-4 py-2 text-[13px] tracking-[1.5px] uppercase" style={{ color: 'var(--dim)', borderBottom: '1px solid var(--border)' }}>
                   {codeBlockLang}
                 </div>
               )}
-              <pre className="p-4 overflow-x-auto text-[13px] leading-relaxed" style={{ background: 'var(--bg2)' }}>
+              <pre className="p-4 overflow-x-auto text-[15px] leading-relaxed" style={{ background: 'var(--bg2)' }}>
                 <code className="font-mono whitespace-pre" style={{ color: 'var(--fg)' }}>
                   {codeBlockContent.join('\n')}
                 </code>
@@ -191,13 +191,13 @@ export function BlogContent({ content }: BlogContentProps) {
         const hasLogoColumn = rows.some(row => TOOL_LOGOS[row[0]] !== undefined)
         elements.push(
           <div key={`tbl-${i}`} className="my-8 overflow-x-auto -mx-5 md:mx-0" style={{ border: '1px solid var(--border)', background: 'var(--border)' }}>
-            <table className="w-full border-collapse text-[13px]" style={{ minWidth: isScorecard ? '760px' : '100%', tableLayout: isScorecard ? 'fixed' : 'auto', background: 'var(--bg2)' }}>
+            <table className="w-full border-collapse text-[15px]" style={{ minWidth: isScorecard ? '760px' : '100%', tableLayout: isScorecard ? 'fixed' : 'auto', background: 'var(--bg2)' }}>
               <thead>
                 <tr>
                   {headers.map((h, idx) => (
                     <th
                       key={idx}
-                      className={`text-left px-4 py-3 text-[11px] tracking-[1.5px] uppercase whitespace-nowrap ${isScorecard && idx > 0 ? 'w-[72px]' : idx === 0 && hasLogoColumn ? 'w-[150px]' : ''}`}
+                      className={`text-left px-4 py-3 text-[13px] tracking-[1.5px] uppercase whitespace-nowrap ${isScorecard && idx > 0 ? 'w-[72px]' : idx === 0 && hasLogoColumn ? 'w-[150px]' : ''}`}
                       style={{ color: 'var(--dim)', borderBottom: '1px solid var(--border)', background: 'var(--bg2)' }}
                     >
                       {renderInlineMarkdown(h)}
@@ -213,7 +213,7 @@ export function BlogContent({ content }: BlogContentProps) {
                       return (
                         <td
                           key={cIdx}
-                          className={`px-4 py-3 align-middle ${cIdx === 0 ? 'whitespace-nowrap font-medium' : ''} ${isScorecard && cIdx > 1 ? 'text-right font-mono text-[12px] tabular-nums overflow-hidden text-ellipsis' : ''}`}
+                          className={`px-4 py-3 align-middle ${cIdx === 0 ? 'whitespace-nowrap font-medium' : ''} ${isScorecard && cIdx > 1 ? 'text-right font-mono text-[14px] tabular-nums overflow-hidden text-ellipsis' : ''}`}
                           style={{
                             color: cIdx === 0 ? 'var(--fg)' : 'var(--dim)',
                             borderBottom: rIdx < rows.length - 1 ? '1px solid var(--border)' : 'none',
@@ -245,7 +245,7 @@ export function BlogContent({ content }: BlogContentProps) {
         const text = line.substring(5)
         const id = uniqueSlug(text)
         elements.push(
-          <h4 key={i} id={id} className="text-[12px] tracking-[1.5px] uppercase font-medium mt-8 mb-3" style={{ color: 'var(--dim)' }}>
+          <h4 key={i} id={id} className="text-[14px] tracking-[1.5px] uppercase font-medium mt-8 mb-3" style={{ color: 'var(--dim)' }}>
             {text}
           </h4>,
         )
@@ -256,7 +256,7 @@ export function BlogContent({ content }: BlogContentProps) {
         const text = line.substring(4)
         const id = uniqueSlug(text)
         elements.push(
-          <h3 key={i} id={id} className="text-[13px] tracking-[1.5px] uppercase font-medium mt-10 mb-4" style={{ color: 'var(--fg)' }}>
+          <h3 key={i} id={id} className="text-[15px] tracking-[1.5px] uppercase font-medium mt-10 mb-4" style={{ color: 'var(--fg)' }}>
             {text}
           </h3>,
         )
@@ -304,7 +304,7 @@ export function BlogContent({ content }: BlogContentProps) {
               <img src={imageMatch[2]} alt={imageMatch[1]} loading="lazy" decoding="async" className="w-full h-auto block" />
             </div>
             {imageMatch[1] && (
-              <figcaption className="text-[11px] tracking-[1.5px] uppercase mt-3 flex items-center gap-2" style={{ color: 'var(--dim)' }}>
+              <figcaption className="text-[13px] tracking-[1.5px] uppercase mt-3 flex items-center gap-2" style={{ color: 'var(--dim)' }}>
                 <span style={{ color: 'var(--border)' }}>→</span>
                 <span>{imageMatch[1]}</span>
               </figcaption>
@@ -319,7 +319,7 @@ export function BlogContent({ content }: BlogContentProps) {
         elements.push(
           <blockquote
             key={i}
-            className="my-8 px-5 py-4 text-[14px] leading-[1.7]"
+            className="my-8 px-5 py-4 text-[16px] leading-[1.7]"
             style={{ borderLeft: '2px solid var(--accent)', background: 'var(--bg2)', color: 'var(--dim)' }}
           >
             {renderInlineMarkdown(line.substring(2))}
@@ -353,7 +353,7 @@ export function BlogContent({ content }: BlogContentProps) {
           currentList = { type: 'ul', items: [] }
         }
         currentList.items.push(
-          <li key={i} className="flex items-start gap-2 text-[14px] leading-[1.7]" style={{ color: 'var(--dim)' }}>
+          <li key={i} className="flex items-start gap-2 text-[16px] leading-[1.7]" style={{ color: 'var(--dim)' }}>
             <span className="mt-[8px] shrink-0 w-[5px] h-[5px] rounded-full" style={{ background: 'var(--accent)' }} />
             <span>{renderInlineMarkdown(line.replace(/^[-*] /, ''))}</span>
           </li>,
@@ -368,8 +368,8 @@ export function BlogContent({ content }: BlogContentProps) {
           currentList = { type: 'ol', items: [] }
         }
         currentList.items.push(
-          <li key={i} className="flex items-start gap-2 text-[14px] leading-[1.7]" style={{ color: 'var(--dim)' }}>
-            <span className="shrink-0 text-[12px] tabular-nums mt-0.5" style={{ color: 'var(--accent)' }}>
+          <li key={i} className="flex items-start gap-2 text-[16px] leading-[1.7]" style={{ color: 'var(--dim)' }}>
+            <span className="shrink-0 text-[14px] tabular-nums mt-0.5" style={{ color: 'var(--accent)' }}>
               {olMatch[1]}.
             </span>
             <span>{renderInlineMarkdown(line.replace(/^\d+\. /, ''))}</span>
@@ -381,7 +381,7 @@ export function BlogContent({ content }: BlogContentProps) {
       flushList()
       const isLede = paragraphIndex === 0
       elements.push(
-        <p key={i} className={isLede ? 'text-[15px] leading-[1.7] mb-6' : 'text-[14px] leading-[1.8] mb-6'} style={{ color: isLede ? 'var(--fg)' : 'var(--dim)' }}>
+        <p key={i} className={isLede ? 'text-[17px] leading-[1.7] mb-6' : 'text-[16px] leading-[1.8] mb-6'} style={{ color: isLede ? 'var(--fg)' : 'var(--dim)' }}>
           {renderInlineMarkdown(line)}
         </p>,
       )
