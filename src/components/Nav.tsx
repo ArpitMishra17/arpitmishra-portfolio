@@ -24,7 +24,7 @@ export default function Nav({ theme, onToggleTheme, shifted = false }: NavProps)
       style={{
         background: 'color-mix(in srgb, var(--bg) 85%, transparent)',
         borderColor: 'var(--border)',
-        fontSize: '13px',
+        fontSize: '15px',
         padding: '10px 32px',
       }}
     >
@@ -48,7 +48,7 @@ export default function Nav({ theme, onToggleTheme, shifted = false }: NavProps)
         </div>
       </div>
       <div className="flex items-center" style={{ gap: '10px' }}>
-        <Link to={sectionHref('blog')} className="pressable hover-accent md:hidden text-xs tracking-wider" style={{ padding: '4px 10px' }}>
+        <Link to={sectionHref('blog')} className="pressable hover-accent md:hidden text-[14px] tracking-wider" style={{ padding: '4px 10px' }}>
           blog
         </Link>
         <button

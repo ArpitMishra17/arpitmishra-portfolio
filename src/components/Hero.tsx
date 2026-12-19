@@ -53,10 +53,10 @@ export default function Hero() {
         )}
       </div>
 
-      <div className="max-w-[530px] px-8 py-10 md:py-0">
+      <div className="w-full max-w-[530px] px-8 py-10 md:py-0 xl:max-w-[620px] xl:justify-self-center">
         <div className="flex flex-col gap-5">
           <h1
-            className="text-[clamp(36px,5vw,52px)] font-normal tracking-wider leading-[1.15]"
+            className="text-[clamp(36px,5vw,52px)] xl:text-[clamp(52px,3.5vw,64px)] font-normal tracking-wider leading-[1.15]"
             style={{ fontFamily: "'Geist Pixel', 'Geist Mono', monospace" }}
           >
             Hey, I'm Arpit !
@@ -66,7 +66,7 @@ export default function Hero() {
             software engineer
           </div>
 
-          <p className="leading-[1.8] text-[16px] max-w-[440px] mb-8 mt-8" style={{ color: 'var(--dim)' }}>
+          <p className="leading-[1.8] text-[16px] max-w-[440px] xl:text-[18px] xl:max-w-[520px] mb-8 mt-8" style={{ color: 'var(--dim)' }}>
             I like building software that's both technically interesting and thoughtfully designed.<br /><br />
             Lately, I've been exploring AI applications, learning new technologies, and taking
             on problems that keep me curious.
