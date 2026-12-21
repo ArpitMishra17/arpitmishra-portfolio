@@ -26,6 +26,18 @@ interface Project {
 // the buttons and the hover pill appear on their own.
 const projects: Project[] = [
   {
+    name: 'Voxar',
+    blurb: 'Menu bar dictation for macOS in English, Hindi, or both in one sentence. Hindi comes out in Latin letters, all on the device.',
+    tech: [
+      { name: 'Swift', icon: 'swift' },
+      { name: 'Rust', icon: 'rust' },
+      { name: 'macOS', icon: 'apple' },
+      { name: 'OpenAI Whisper', icon: 'openai' },
+    ],
+    shot: '/images/projects/voxar.webp',
+    live: 'https://voxar-website.vercel.app/',
+  },
+  {
     name: 'Airwise',
     blurb: 'Flighty-style flight tracker for Android. A day and night globe, live delays and a passport of every trip.',
     tech: [
