@@ -208,15 +208,8 @@ function TechList({ items }: { items: Tech[] }) {
 }
 
 function Preview({ proj }: { proj: Project }) {
-  const host = proj.live ? new URL(proj.live).host : proj.name.toLowerCase().replace(/\s+/g, '-')
   return (
     <div className="pj-win">
-      <div className="pj-chrome" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <em>{host}</em>
-      </div>
       <div className="pj-vp">
         {proj.shot ? (
           <img className="pj-shot" src={proj.shot} alt={`${proj.name} homepage`} loading="lazy" decoding="async" />
